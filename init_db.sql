@@ -3,14 +3,11 @@ DROP TABLE IF EXISTS ACTIVITE_PEDAGOGIQUE CASCADE;
 DROP TABLE IF EXISTS APPRENTISSAGE_CRITIQUE CASCADE;
 DROP TABLE IF EXISTS COMPETENCE CASCADE;
 DROP TABLE IF EXISTS ANNEE CASCADE;
-DROP TABLE IF EXISTS PREUVE_AC CASCADE;
-DROP TABLE IF EXISTS COMPETENCE_PREUVE CASCADE;
 DROP TABLE IF EXISTS PREUVES CASCADE;
 DROP TABLE IF EXISTS SAE CASCADE;
 DROP TABLE IF EXISTS PROJET CASCADE;
 DROP TABLE IF EXISTS TECHNOLOGIE CASCADE;
 DROP TABLE IF EXISTS CONTACT CASCADE;
--- puis tes DROP existants (ACTIVITE_PEDAGOGIQUE, APPRENTISSAGE_CRITIQUE, COMPETENCE, ANNEE)
 -- ============================================================
 -- TABLE DES COMPÉTENCES DU BUT SCIENCES DES DONNÉES
 -- ============================================================
@@ -450,74 +447,178 @@ ON CONFLICT DO NOTHING;
 -- TABLE DES PREUVES
 -- ============================================================
 CREATE TABLE IF NOT EXISTS PREUVES (
-    id_preuve VARCHAR(10) PRIMARY KEY,   -- ex: P1, P2, P3
-    intitule TEXT NOT NULL,
-    document TEXT    -- nom du fichier
+    id_preuve VARCHAR(10) PRIMARY KEY,
+    intitule TEXT,
+    document TEXT,
+    id_competence CHAR(2)[],
+    id_ac VARCHAR(12)[]
 );
 
-INSERT INTO PREUVES (id_preuve, intitule, document) VALUES
-('P1', 'Images', 'test0.jpg'),
-('P2', 'Capture blabla', 'test4.jpg'),
-('P3', 'Rapport truc', 'test22.jpg'),
-('P4', 'Schéma', 'test1.png')
+INSERT INTO PREUVES (id_preuve, intitule, document, idcompetence, id_ac) VALUES
+-- SAE1.01
+('P1', 'Datavisualisation', 'test0.jpg','C1','AC11.01'),
+('P2', 'Capture d''écran d''une requête SQL', 'test4.jpg','C1',ARRAY['AC11.02', 'AC11.03']),
+('P3', 'Schéma relationnel', 'test22.jpg','C1','AC11.04'),
+-- SAE1.02
+('P4', 'README pour les étudiants', 'A completer', ARRAY['C1'], ARRAY['AC11.01','AC11.02','AC11.03']),
+('P5', 'Extrait du dossier final', 'A completer', ARRAY['C1'], ARRAY['AC11.04','AC11.05','AC11.06']),
+('P6', 'Extrait de code', 'A completer', ARRAY['C1'], ARRAY['AC11.03']),
+-- SAE1.03
+('P7', 'Capture d''écran d''une réponse du logiciel R', 'A completer', ARRAY['C2'], ARRAY['AC12.02']),
+('P8', 'Graphique issu du dossier final', 'A completer', ARRAY['C2'], ARRAY['AC12.03']),
+('P9', 'Extrait de la partie analyse bivariée du dossier final', 'A completer', ARRAY['C2'], ARRAY['AC12.04']),
+-- SAE1.06
+('P10', 'Synthèse des retours sur les tests du questionnaire', 'A completer', ARRAY['C3'], ARRAY['AC13.01']),
+('P11', 'Première version du questionnaire', 'A completer', ARRAY['C3'], ARRAY['AC13.02']),
+('P12', 'Compte rendu des tests du questionnaire', 'A completer', ARRAY['C3'], ARRAY['AC13.04']),
+('P13', 'Version finale du questionnaire', 'A completer', ARRAY['C3'], ARRAY['AC13.02']),
+('P14', 'Saisie de réponses à un questionnaire sur Google Forms', 'A completer', ARRAY['C3'], ARRAY['AC13.01']),
+('P15', 'Extrait de la conversation WhatsApp de l''équipe', 'A completer', ARRAY['C3'], ARRAY['AC13.04']),
+('P16', 'Note de synthèse en anglais', 'A completer', ARRAY['C3'], ARRAY['AC13.06']),
+('P17', 'Extrait du diaporama de la restitution orale', 'A completer', ARRAY['C3'], ARRAY['AC13.04','AC13.06']),    
+-- SAE2.01
+('P18', 'Extrait des visualisations', 'A completer', ARRAY['C1'], ARRAY['AC11.01']),
+('P19', 'Schéma relationnel', 'A completer', ARRAY['C1'], ARRAY['AC11.02']),
+('P20', 'Extrait d''Access avec les types de données', 'A completer', ARRAY['C1'], ARRAY['AC11.04']),
+('P21', 'Extrait de l''algorithme de calcul de la fermeture X⁺', 'A completer', ARRAY['C1'], ARRAY['AC11.03','AC11.05']),
+('P22', 'Extrait des requêtes SQL', 'A completer', ARRAY['C1'], ARRAY['AC11.06']),
+-- SAE2.02
+('P23', 'Capture d''écran des données sur les communes', 'A completer', ARRAY['C2'], ARRAY['AC12.01']),
+('P24', 'Capture d''écran de l''échantillon', 'A completer', ARRAY['C2'], ARRAY['AC12.02']),
+('P25', 'Capture d''écran d''un extrait de petites villes', 'A completer', ARRAY['C2'], ARRAY['AC12.05']),
+('P26', 'Capture d''écran de l''intervalle de confiance', 'A completer', ARRAY['C2'], ARRAY['AC12.06']),
+-- SAE2.03
+('P27', 'Capture d''écran d''une variable', 'A completer', ARRAY['C2'], ARRAY['AC12.03']),
+('P28', 'Capture d''écran d''une droite de régression', 'A completer', ARRAY['C2'], ARRAY['AC12.04']),
+('P29', 'Extrait du rapport', 'A completer', ARRAY['C2'], ARRAY['AC12.04']),
+-- SAE2.04
+('P30', 'Extrait de l''infographie (qualité de l''expression)', 'A completer', ARRAY['C3'], ARRAY['AC13.06']),
+('P31', 'Extrait de l''infographie (adaptation au public)', 'A completer', ARRAY['C3'], ARRAY['AC13.05']),
+('P32', 'Extrait de l''infographie (liens entre les données)', 'A completer', ARRAY['C2'], ARRAY['AC12.04']),
+('P33', 'Capture d''écran des données propres fournies par l''INSEE', 'A completer', ARRAY['C2'], ARRAY['AC12.02']),
+('P34', 'Capture d''écran des consignes', 'A completer', ARRAY['C1'], ARRAY['AC11.01']),
+-- SAE2.05
+('P35', 'Extraits de la présentation', 'A completer', ARRAY['C3'], ARRAY['AC13.03']),
+('P36', 'Capture d''écran de la présentation', 'A completer', ARRAY['C3'], ARRAY['AC13.05']),
+('P37', 'Capture d''écran de la première page de la présentation', 'A completer', ARRAY['C3'], ARRAY['AC13.02']),
+-- SAE2.06
+('P38', 'Questionnaire', 'A completer', ARRAY['C1'], ARRAY['AC11.01']),
+('P39', 'Extrait du script Python', 'A completer', ARRAY['C1'], ARRAY['AC11.02']),
+('P40', 'README des scripts (intérêt de la programmation)', 'A completer', ARRAY['C1'], ARRAY['AC11.06']),
+('P41', 'Graphique réalisé', 'A completer', ARRAY['C2'], ARRAY['AC12.03']),
+('P42', 'Résultat d''une quantification d''une relation entre variables', 'A completer', ARRAY['C2'], ARRAY['AC12.04']),
+('P43', 'Introduction du rapport statistique', 'A completer', ARRAY['C3'], ARRAY['AC13.02']),
+('P44', 'README des scripts (démarche détaillée)', 'A completer', ARRAY['C3'], ARRAY['AC13.04']),
+('P45', 'Poster', 'A completer', ARRAY['C3'], ARRAY['AC13.05','AC13.04'])
 ON CONFLICT DO NOTHING;
+
     
--- ============================================================
--- ASSOCIATION COMPÉTENCE <-> PREUVES
--- ============================================================
-CREATE TABLE IF NOT EXISTS COMPETENCE_PREUVE (
-    id_competence CHAR(2) NOT NULL,
-    id_preuve VARCHAR(10) NOT NULL,
-    PRIMARY KEY (id_competence, id_preuve),
-    FOREIGN KEY (id_competence) REFERENCES COMPETENCE(id_competence) ON DELETE CASCADE,
-    FOREIGN KEY (id_preuve) REFERENCES PREUVES(id_preuve) ON DELETE CASCADE
-);
 
-INSERT INTO COMPETENCE_PREUVE (id_competence, id_preuve) VALUES
-('C1', 'P1'),
-('C1', 'P2'),   -- C1 a deux preuves
-('C2', 'P2'),   -- P2 sert aussi à C2
-('C3', 'P3'),
-('C4', 'P4')
-ON CONFLICT DO NOTHING;
-    
--- ============================================================
--- ASSOCIATION PREUVES <-> APPRENTISSAGES CRITIQUES
--- ============================================================
-CREATE TABLE IF NOT EXISTS PREUVE_AC (
-    id_preuve VARCHAR(10) NOT NULL,
-    id_ac VARCHAR(12) NOT NULL,
-    PRIMARY KEY (id_preuve, id_ac),
-    FOREIGN KEY (id_preuve) REFERENCES PREUVES(id_preuve) ON DELETE CASCADE,
-    FOREIGN KEY (id_ac) REFERENCES APPRENTISSAGE_CRITIQUE(id_ac) ON DELETE CASCADE
-);
-
-INSERT INTO PREUVE_AC (id_preuve, id_ac) VALUES
-('P1', 'AC11.01'),
-('P2', 'AC12.03'),
-('P2', 'AC12.04'),   -- P2 illustre deux AC
-('P3', 'AC33.03'),
-('P3', 'AC33.04'),
-('P4', 'AC13.05')
-ON CONFLICT DO NOTHING;
 
 -- ============================================================
 -- TABLE DES SAES
 -- ============================================================
 CREATE TABLE IF NOT EXISTS SAE (
-    id_sae CHAR(7) PRIMARY KEY,  -- ex: SAE4.01, SAE2.02, SAE3.01
+    id_sae CHAR(7) PRIMARY KEY,
     intitule TEXT NOT NULL,
-    id_annee CHAR(4),
+    id_annee CHAR(4) NOT NULL,
     description TEXT NOT NULL,
-    id_tech CHAR (12),
-    id_competence CHAR (2),
-    id_preuve VARCHAR(10),
+    livrable TEXT[],
+    id_tech CHAR (12)[],
+    id_competence CHAR (2)[],
+    id_preuve VARCHAR(10)[],
     
 );
 
-INSERT INTO ANNEE (id_annee, intitule) VALUES
-('BUT1', 'Traiter des données structurées / Mettre en œuvre une analyse descriptive / Contextualiser et présenter les données'),
-('BUT2', 'Automatiser le traitement de données multidimensionnelles / Mettre en œuvre une analyse exploratoire / Restituer et argumenter ses résultats / Développer un composant d’une solution décisionnelle'),
-('BUT3', 'Intégrer le traitement de données complexes / Mettre en œuvre l''analyse exploratoire de données complexes / Intégrer et valoriser sa production dans l''écosystème de l''entreprise / Participer au déploiement d''une solution décisionnelle')
-ON CONFLICT DO NOTHING;
+INSERT INTO SAE (id_sae, intitule, id_annee, description, livrable, id_tech, id_competence, id_preuve) VALUES
+-- BUT1 - Semestre 1
+('SAE1.01', 'Reporting à partir de données stockées dans un SGBD relationnel', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en binôme, nous avons analysé des données d''accidentologie fournies par l'entreprise Stardust, sous forme de fichiers Excel.
+Nous avons d''abord créé les tables à l''aide de requêtes SQL, puis inséré les données grâce au code fourni par notre professeur. Nous avons ensuite rédigé nos propres requêtes pour approfondir l''analyse et répondre aux questions que nous nous sommes posées sur les accidents, en illustrant nos résultats par des datavisualisations.
+Le rendu final comprenait les scripts SQL des deux parties (aviation.sql et aviation2.sql) ainsi qu''un rapport écrit présentant le schéma relationnel, les choix de conception des tables, les requêtes réalisées et les visualisations.$$,
+ ARRAY['Deux fichiers SQL contenant des requêtes','Rapport avec une partie théorique, une partie technique (les requêtes SQL) et une partie datavisualisation'],
+ ARRAY['T1','T2','A completer'], ARRAY['C1'], ARRAY['P1','P2','P3']),
 
+('SAE1.02', 'Écriture et lecture de fichiers de données', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en binôme, nous devions développer des programmes Python pour traiter les rapports d'erreurs des étudiants, afin d'aider à la fois les enseignants et les étudiants. Ces données étant dispersées et peu structurées, il fallait les extraire, les organiser et les rendre exploitables.
+Nous avons d''abord créé un programme qui récupère les adresses e-mail des étudiants et les compile dans un fichier CSV, puis un second qui extrait les informations utiles et produit des visualisations des erreurs dans un fichier XLSX, pour permettre aux enseignants de donner des conseils de débogage.
+Nous avons enfin conçu des outils permettant aux étudiants de comparer leurs erreurs à celles des autres et d''obtenir un guide de débogage avec des suggestions de correction.$$,
+ ARRAY['Rapport détaillant le travail réalisé, les formats utilisés et les choix effectués','Lot 1 : programmes Python mailingList.py et infoEtudiant.py, avec un fichier README','Lot 2 : programmes Python d''analyse et guide de débogage pour les étudiants, avec leurs fichiers README','Le tout réuni dans une archive ZIP'],
+ ARRAY['A completer'], ARRAY['C1'], ARRAY['P4','P5','P6']),
+
+('SAE1.03', 'Préparation et synthèse d''un tableau de données en vue d'une analyse exploratoire simple', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en binôme, nous avons analysé les résultats d''un questionnaire sur l''éco-anxiété, passé par des lycéens de Dole entre janvier et février 2024 en collaboration avec DoleSup. Nous avons formulé une problématique, puis sélectionné 6 à 8 questions du questionnaire pour y répondre.
+Après avoir nettoyé les données sur Excel, nous avons analysé chaque question séparément à l''aide de tableaux et de graphiques adaptés au type de réponses, puis croisé certaines questions sur R pour vérifier s''il existait un lien entre elles.
+Nous avons terminé par une conclusion répondant à la problématique, et par un dictionnaire de données en annexe expliquant les modifications apportées aux données.$$,
+ ARRAY['Rapport écrit : page de garde, sommaire, introduction, analyse univariée, analyse bivariée et conclusion','Annexes : dictionnaire de données, modifications apportées aux données, création des scores, détail des croisements et logiciels utilisés'],
+ ARRAY['A completer'], ARRAY['C2'], ARRAY['P7','P8','P9']),
+
+('SAE1.04', 'Apprendre en situation la production de données en entreprise', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en équipe de quatre, nous avons joué le rôle de consultants pour une entreprise de recherche contractuelle du secteur pharmaceutique, spécialisée dans la recherche clinique. Notre mission était de déterminer si la région Bourgogne-Franche-Comté est favorable à l'implantation d'une nouvelle filiale.
+Pour y répondre, nous avons étudié plusieurs critères : l'emploi et la main-d'œuvre disponible, les possibilités foncières et immobilières, le dynamisme économique de la région, ainsi que des indicateurs statistiques comme le chômage, le niveau de formation et la démographie.
+Chacun a pris en charge une partie de l'analyse, puis nous avons rassemblé le tout dans un rapport argumenté.$$,
+ ARRAY['Rapport argumenté en français de 10 à 15 pages'],
+ ARRAY['A completer'], ARRAY['C3'], ARRAY['A completer']),
+
+('SAE1.05', 'Présentation en anglais d''un territoire économique et culturel', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en équipe de quatre, et en lien avec la SAÉ 1.04, nous avons présenté en anglais les résultats de notre étude sur l'attractivité de la Bourgogne-Franche-Comté pour l'implantation d'une filiale d'une entreprise britannique de recherche clinique.
+Nous avons d'abord rédigé une note de synthèse en anglais mettant en avant les principales opportunités de la région : chacun a synthétisé sa partie, puis nous avons tout rassemblé.
+Nous avons ensuite préparé ensemble un diaporama et réalisé une restitution orale en anglais, en utilisant un vocabulaire précis et adapté à notre auditoire.$$,
+ ARRAY['Note de synthèse de 2 à 3 pages rédigée en anglais','Restitution orale en anglais de 10 à 15 minutes pour l''équipe, accompagnée d''un diaporama'],
+ ARRAY['A completer'], ARRAY['C3'], ARRAY['P16','P17']),
+
+('SAE1.06', 'Mise en oeuvre d''une enquête', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en équipe de cinq, nous avons conçu un questionnaire destiné aux lycéens de filière technologique, pour savoir comment ils perçoivent les IUT et ce qu'ils en connaissent. Le questionnaire est organisé autour de cinq thèmes : l'image des IUT, les facteurs qui influencent le choix de formation, les méthodes d'apprentissage préférées, les débouchés professionnels et le profil des répondants.
+Nous avons d'abord construit une arborescence pour structurer les thèmes et les questions, puis rédigé une première version du questionnaire, que nous avons fait tester par des personnes de profils variés.
+Leurs retours nous ont permis de repérer les questions ambiguës et de les corriger, pour aboutir à la version finale.$$,
+ ARRAY['Arborescence des thèmes et sous-thèmes du questionnaire','Première version du questionnaire','Compte rendu des tests effectués','Version finale du questionnaire'],
+ ARRAY['A completer'], ARRAY['C3'], ARRAY['P10','P11','P12','P13','P14','P15']),
+
+-- BUT1 - Semestre 2
+('SAE2.01', 'Conception et implémentation d''une base de données', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en binôme, nous avons créé de A à Z une base de données relationnelle pour une association, à partir d'un fichier Excel (CSV) et d'un cahier des charges portant notamment sur le suivi des dons et des adhésions sur plusieurs années.
+Nous avons d'abord nettoyé les données (erreurs, formats, doublons), puis analysé les dépendances fonctionnelles et normalisé jusqu'à la forme normale de Boyce-Codd. Nous avons ensuite construit le modèle conceptuel (MCD) et le schéma relationnel, créé la base dans Access, importé les données et rédigé des requêtes SQL pour produire des datavisualisations.
+Toute la démarche a été documentée dans un rapport.$$,
+ ARRAY['Rapport écrit documentant la démarche','Base de données implémentée dans Access'],
+ ARRAY['A completer'], ARRAY['C1'], ARRAY['P18','P19','P20','P21','P22']),
+
+('SAE2.02', 'Estimation par échantillonnage', 'BUT1', $$Dans le cadre de cette SAÉ réalisée individuellement, l'objectif était de comprendre les limites de l'échantillonnage. J'ai constitué un échantillon de 30 communes de Bourgogne-Franche-Comté, sans doublons, en relevant pour chacune son département, son nombre d'habitants et le genre du maire, afin d'estimer la part moyenne de femmes maires dans la région.
+Le résultat s'est révélé peu représentatif : l'échantillon contenait surtout de petites communes, ce qui a conduit à sous-estimer la moyenne réelle.
+Nous avons ainsi compris l'intérêt de tenir compte de la taille des communes (la stratification) et qu'un échantillon de 30 communes peut être insuffisant pour une estimation fiable.$$,
+ ARRAY['3 contrôles'],
+ ARRAY['A completer'], ARRAY['C2'], ARRAY['P23','P24','P25','P26']),
+
+('SAE2.03', 'Régression sur données réelles', 'BUT1', $$Dans le cadre de cette SAÉ réalisée individuellement, nous avons étudié les facteurs qui influencent le bonheur à partir des données du Rapport mondial sur le bonheur (World Happiness Report, édition 2024 et années antérieures). J'ai choisi la problématique « Le climat influence-t-il notre bonheur ? » et complété les données par les températures des pays et leur classement en pays développés ou en développement.
+Pour bien distinguer les deux climats, je me suis concentrée sur les 10 pays les plus chauds et les 10 pays les plus froids, en retirant ceux pour lesquels le rapport avait trop peu de données.
+J'ai utilisé la droite de régression pour déterminer si une variable en influence une autre, puis rédigé une note de synthèse présentant mes résultats.$$,
+ ARRAY['Note de synthèse de 2 pages (4 au maximum) avec encadrés techniques','Annexe : détails non inclus dans la synthèse, modifications des données et sources'],
+ ARRAY['A completer'], ARRAY['C2'], ARRAY['P27','P28','P29']),
+
+('SAE2.04', 'Datavisualisation', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en binôme, nous devions créer en une seule journée une infographie à partir de données de l'INSEE sur la scolarité des jeunes de 15 à 29 ans (départements de provenance et d'études, genre, situation d'emploi).
+Nous avons choisi comme problématique les inégalités éducatives, sélectionné et traité les données, calculé les indicateurs, puis réalisé les graphiques de l'infographie.
+Le travail s'est terminé par une présentation devant un jury composé de représentants de l'INSEE et de l'enseignant encadrant.$$,
+ ARRAY['Une infographie','Les fichiers utilisés pour le traitement des données','Une trame résumant le travail réalisé'],
+ ARRAY['A completer'], ARRAY['C1','C2','C3'], ARRAY['P30','P31','P32','P33','P34']),
+
+('SAE2.05', 'Construction et présentation d''indicateurs de performance', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en groupe de trois, nous devions présenter des indicateurs de performance de l'université de Bourgogne-Franche-Comté à partir de données fournies par l'enseignante. Nous avions le choix entre deux axes : les ressources humaines ou les étudiants.
+Après avoir choisi notre axe (les ressources humaines) en groupe et fait valider nos souhaits, nous avons proposé des indicateurs et des graphiques en lien avec notre problématique, traité les données ensemble, puis construit une présentation associant indicateurs, datavisualisations et explications.$$,
+ ARRAY['Une présentation dans le format de notre choix (Power BI, Canva, PowerPoint...)'],
+ ARRAY['A completer'], ARRAY['C3'], ARRAY['P35','P36','P37']),
+
+('SAE2.06', 'Analyse de données, reporting et datavisualisation', 'BUT1', $$Dans le cadre de cette SAÉ réalisée en équipe de six, nous devions analyser les réponses au questionnaire que nous avions conçu au premier semestre. Ces réponses étant collectées en fin de semestre, il fallait préparer à l'avance tout le traitement afin qu'il s'exécute automatiquement dès la réception des données.
+Nous avons donc développé des scripts Python et R capables de traiter et d'analyser rapidement les réponses avec un minimum de manipulations manuelles, et nous les avons testés avec des réponses que chacun de nous a simulées. L'analyse statistique devait ensuite faire ressortir des tendances et aider à comprendre les enjeux du questionnaire.
+Nous avons aussi organisé le projet (diagramme de Gantt, suivi des temps de travail) et présenté notre travail lors de deux soutenances.$$,
+ ARRAY['Diagramme de Gantt','Fichiers Python et R (avec ReadMe associé)','Fichier Excel des temps de travail','Rapport informatique','Rapport statistique','Soutenance technique','Soutenance métier (statistique)','Poster sur l''organisation du projet'],
+ ARRAY['A completer'], ARRAY['C1','C2','C3'], ARRAY['P38','P39','P40','P41','P42','P43','P44','P45']),
+
+-- BUT2 - Semestre 3
+('SAE3.01', 'Collecte automatisée de données web', 'BUT2', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+('SAE3.02', 'Intégration de données dans un datawarehouse', 'BUT2', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+('SAE3.03', 'Description et prévision de données temporelles', 'BUT2', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+('SAE3.04', 'Conformité réglementaire pour traiter des données', 'BUT2', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+
+-- BUT2 - Semestre 4 (parcours VCOD)
+('SAE4.01', 'Développement d''un composant d''une solution décisionnelle', 'BUT2', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+('SAE4.02', 'Reporting d''une analyse multivariée', 'BUT2', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+
+-- BUT3 - Semestre 5 (parcours VCOD)
+('SAE5.01', 'Analyse et conception d''un outil décisionnel', 'BUT3', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+('SAE5.02', 'Migration de données vers ou depuis un environnement NoSQL', 'BUT3', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+('SAE5.03', 'Mise en oeuvre d''un processus de Datamining', 'BUT3', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer']),
+
+-- BUT3 - Semestre 6 (parcours VCOD)
+('SAE6.01', 'Développement et test d''un outil décisionnel', 'BUT3', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer'])
+ON CONFLICT DO NOTHING;
