@@ -1,18 +1,22 @@
 -- Suppression des tables si existantes (et cascade pour les dépendances)
-DROP TABLE IF EXISTS ACTIVITE_PEDAGOGIQUE CASCADE;
-DROP TABLE IF EXISTS APPRENTISSAGE_CRITIQUE CASCADE;
-DROP TABLE IF EXISTS COMPETENCE CASCADE;
-DROP TABLE IF EXISTS ANNEE CASCADE;
+DROP TABLE IF EXISTS ACTIVITE_PEDAGOGIQUE CASCADE; -- Complet
+DROP TABLE IF EXISTS APPRENTISSAGE_CRITIQUE CASCADE; -- Complet
+DROP TABLE IF EXISTS COMPETENCE CASCADE; -- Complet
+DROP TABLE IF EXISTS ANNEE CASCADE; -- Complet
 DROP TABLE IF EXISTS PREUVES CASCADE;
 DROP TABLE IF EXISTS SAE CASCADE;
 DROP TABLE IF EXISTS PROJET CASCADE;
 DROP TABLE IF EXISTS TECHNOLOGIE CASCADE;
-DROP TABLE IF EXISTS CONTACT CASCADE;
+DROP TABLE IF EXISTS PARCOURS CASCADE;
+DROP TABLE IF EXISTS EXPERIENCE CASCADE;
+DROP TABLE IF EXISTS STAGE CASCADE;
+DROP TABLE IF EXISTS PROFIL CASCADE;
+DROP TABLE IF EXISTS CONTACT CASCADE; -- Complet
 -- ============================================================
 -- TABLE DES COMPÉTENCES DU BUT SCIENCES DES DONNÉES
 -- ============================================================
 CREATE TABLE IF NOT EXISTS COMPETENCE (
-    id_competence CHAR(2) PRIMARY KEY,  -- C1 à C4
+    id_competence CHAR(2) PRIMARY KEY,
     intitule TEXT NOT NULL,
     description TEXT NOT NULL
 );
@@ -621,4 +625,42 @@ Nous avons aussi organisé le projet (diagramme de Gantt, suivi des temps de tra
 
 -- BUT3 - Semestre 6 (parcours VCOD)
 ('SAE6.01', 'Développement et test d''un outil décisionnel', 'BUT3', 'à completer', ARRAY['A completer'], NULL, ARRAY['A completer'])
+ON CONFLICT DO NOTHING;
+
+-- ============================================================
+-- PARCOURS
+-- ============================================================
+CREATE TABLE IF NOT EXISTS PARCOURS (
+    id_parcours PRIMARY KEY,
+    type_parcours VARCHAR(20) NOT NULL,   -- brevet, bac, certification, snu
+    intitule TEXT NOT NULL,
+    organisme TEXT,                       -- établissement ou organisme
+    periode TEXT,                         -- ex: '2020' ou 'Juin 2022'
+    description TEXT,
+    details TEXT[],                       -- spécialités, options, niveau obtenu...
+    ordre INT NOT NULL                    -- ordre d'affichage
+);
+
+INSERT INTO PARCOURS (id_parcours, type_parcours, intitule, organisme, periode, description, details, ordre) VALUES
+('PA.1','brevet', 'Diplôme national du brevet', 'A completer', 'A completer', 'A completer', NULL, 1),
+('PA.2', 'snu', 'Service national universel (SNU)', 'Ministère de l''Éducation nationale', '06/2021 - 06/2022', 'Le SNU (Service National Universel) est un dispositif proposé par l''Etat français aux jeunes de 15 à 17 ans. Son objectif est de faire découvrir la vie en collectivité, développer l''esprit citoyen, encourager l''engagement et favoriser la cohésion entre les jeunes. J''ai donc d''abord réalisé un séjour de 12 jours avec des activités de cohésion, des modules de sensibilisation sur des thèmes comme la citoyenneté, la défense et la sécurité, le développement durable, la culture et le patrimoine ou encore l''accès aux droits et aux services publics. Suite à cela nil y a  J''ai ensuite effectué un total de 84h de mission d''intérêt général par le biais de plusieurs missions. J''ai été faire du bénévolat au sein d''Emmaüs dans la partie commerciale ou encore logistique, et également des activités ainsi que les pauses déjeuners avec les personnes âgées résidantes. Ensuite j'ai pu passer une semaine au sein de la préfecture du Rhône afin de réaliser une affiche pour une campagne  Le dispositif propose aussi une phase d''engagement volontaire de 3 mois à 1 an, non obligatoire. Lancé en 2019, le SNU a été mis en extinction à partir du 1er janvier 2026.', 'certificat_SNU.pdf', 2);
+('PA.3', 'certification', 'Certification Cambridge', 'A completer', 'A completer', 'A completer', ARRAY['A completer (niveau)'], 3),
+('PA.4', 'bac', 'Baccalauréat général', 'LPO Jacques Brel', '09/2020 - 07/2023', ARRAY['Spécialités : - Sciences économiques et sociales (SES), - Anglais monde contemporain (AMC)','Options : - Section Européenne Anglais (Mathématiques), - Mathématiques complémentaires'],'Baccalauréat_Chaïma.pdf' , 4),
+
+-- ============================================================
+-- TABLE CONTACT
+-- ============================================================
+CREATE TABLE IF NOT EXISTS CONTACT (
+    type_contact VARCHAR(20) PRIMARY KEY,
+    libelle TEXT NOT NULL,
+    lien TEXT,
+    ordre INT NOT NULL
+);
+
+INSERT INTO CONTACT (type_contact, libelle, lien, ordre) VALUES
+('email', 'M''envoyer un email', 'mailto:chaima.asca@gmail.com', 1),
+('cv', 'Télécharger mon CV', 'CV MADI.pdf', 2),
+('linkedin', 'LinkedIn', 'https://www.linkedin.com/in/chaïma-ahamada-madi/', 3),
+('github', 'GitHub', 'https://github.com/Chaima77777/', 4),
+('localisation', '📍Lyon', NULL, 5)
 ON CONFLICT DO NOTHING;
